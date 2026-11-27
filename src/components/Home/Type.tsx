@@ -5,13 +5,15 @@ function Type() {
     <Typewriter
       options={{
         strings: [
-          "Software Developer",
-          "FullStack Developer",
-          "Software Engineer",
+          "Full-Stack & Mobile Engineer",
+          "M.Sc. Computer Networks @ UT",
+          "Flutter, React & Django Developer",
+          "ASP.NET Core & C# Engineer",
+          "Cybersecurity & ML Enthusiast",
         ],
         autoStart: true,
         loop: true,
-        deleteSpeed: 50,
+        deleteSpeed: 40,
       }}
     />
   );
