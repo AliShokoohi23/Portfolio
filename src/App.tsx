@@ -13,10 +13,22 @@ import {
   Navigate
 } from "react-router-dom";
 import { ParallaxProvider } from "react-scroll-parallax";
+import { motion, useScroll, useSpring } from "framer-motion";
 import ScrollToTop from "./components/ScrollToTop";
 import "./index.css";
 import "./App.css";
 import ResumeNew from "./components/Resume/ResumeNew";
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return <motion.div className="scroll-progress-bar" style={{ scaleX }} />;
+}
 
 function App() {
   const [load, updateLoad] = useState<boolean>(true);
@@ -24,7 +36,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       updateLoad(false);
-    }, 1000);
+    }, 800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -32,6 +44,7 @@ function App() {
     <ParallaxProvider>
       <Router>
         <Preloader load={load} />
+        <ScrollProgress />
         <div className="App" id={load ? "no-scroll" : "scroll"}>
           <NavBar />
           <ScrollToTop />
@@ -41,7 +54,7 @@ function App() {
             <Route path="/project/:id" element={<ProjectDetails />} />
             <Route path="/about" element={<About />} />
             <Route path="/resume" element={<ResumeNew />} />
-            <Route path="*" element={<Navigate to="/"/>} />
+            <Route path="*" element={<Navigate to="/" />} />
           </Routes>
           <Footer />
         </div>
