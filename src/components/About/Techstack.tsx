@@ -13,30 +13,42 @@ import {
   SiHtml5,
   SiCss,
   SiDocker,
-  SiFigma,
   SiFlutter,
+  SiDjango,
+  SiKotlin,
+  SiDart,
+  SiTailwindcss,
+  SiMysql,
+  SiFirebase,
+  SiEspressif,
 } from "react-icons/si";
 import { BiLogoPostgresql } from "react-icons/bi";
 import { TbBrandCSharp } from "react-icons/tb";
 import { motion } from "framer-motion";
 
 const techItems = [
-  { icon: <TbBrandCSharp />, name: "C#" },
-  { icon: <SiDotnet />, name: ".NET" },
   { icon: <DiPython />, name: "Python" },
-  { icon: <DiJavascript1 />, name: "JavaScript" },
-  { icon: <SiTypescript />, name: "TypeScript" },
-  { icon: <DiReact />, name: "React" },
+  { icon: <SiDjango />, name: "Django / DRF" },
+  { icon: <TbBrandCSharp />, name: "C#" },
+  { icon: <SiDotnet />, name: "ASP.NET Core" },
   { icon: <SiFlutter />, name: "Flutter" },
-  { icon: <CgCPlusPlus />, name: "C++" },
-  { icon: <DiGit />, name: "Git" },
-  { icon: <SiSqlite />, name: "SQLite" },
+  { icon: <SiDart />, name: "Dart" },
+  { icon: <SiKotlin />, name: "Kotlin (Android)" },
+  { icon: <DiReact />, name: "React.js" },
+  { icon: <SiTypescript />, name: "TypeScript" },
+  { icon: <DiJavascript1 />, name: "JavaScript" },
+  { icon: <SiTailwindcss />, name: "Tailwind CSS" },
   { icon: <BiLogoPostgresql />, name: "PostgreSQL" },
+  { icon: <SiMysql />, name: "MySQL" },
+  { icon: <SiSqlite />, name: "SQLite" },
+  { icon: <SiDocker />, name: "Docker" },
+  { icon: <SiFirebase />, name: "Firebase (FCM)" },
+  { icon: <CgCPlusPlus />, name: "C / C++" },
+  { icon: <SiEspressif />, name: "ESP32" },
+  { icon: <SiArduino />, name: "Arduino" },
+  { icon: <DiGit />, name: "Git" },
   { icon: <SiHtml5 />, name: "HTML5" },
   { icon: <SiCss />, name: "CSS3" },
-  { icon: <SiDocker />, name: "Docker" },
-  { icon: <SiArduino />, name: "Arduino" },
-  { icon: <SiFigma />, name: "Figma" },
 ];
 
 function Techstack() {
@@ -48,9 +60,9 @@ function Techstack() {
           className="tech-item"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          whileHover={{ scale: 1.1, y: -5, color: "var(--accent-light)" }}
+          whileHover={{ scale: 1.08, y: -5, color: "var(--accent-light)" }}
           whileTap={{ scale: 0.95 }}
-          transition={{ duration: 0.4, delay: index * 0.05 }}
+          transition={{ duration: 0.35, delay: index * 0.03 }}
           viewport={{ once: true }}
         >
           {item.icon}
