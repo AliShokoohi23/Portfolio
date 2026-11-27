@@ -35,8 +35,11 @@ import convertappLogo from "../Assets/Projects/convertapp/logo.png";
 import convertappScreen1 from "../Assets/Projects/convertapp/screen1.jpg";
 import convertappScreen2 from "../Assets/Projects/convertapp/screen2.jpg";
 
-import concertifyCover from "../Assets/Projects/concertify/cover.jpg";
-import eventifyCover from "../Assets/Projects/eventify/cover.jpg";
+import concertifyHome from "../Assets/Projects/concertify/home.png";
+import concertifyLogin from "../Assets/Projects/concertify/login.png";
+import eventifyHome from "../Assets/Projects/eventify/home.png";
+import eventifyLogin from "../Assets/Projects/eventify/login.png";
+import eventifyRegister from "../Assets/Projects/eventify/register.png";
 import iustlcCover from "../Assets/Projects/iustlc/cover.jpg";
 
 export type ProjectCategory =
@@ -292,8 +295,11 @@ export const projectsData: Project[] = [
       "Unit Tests"
     ],
     ghLink: "https://github.com/4Achar-SE4031",
-    mainImage: concertifyCover,
-    media: [{ type: "image", url: concertifyCover, caption: "Concertify Platform Overview" }]
+    mainImage: concertifyHome,
+    media: [
+      { type: "image", url: concertifyHome, caption: "Concertify Landing & Discovery Page" },
+      { type: "image", url: concertifyLogin, caption: "User Authentication Portal" }
+    ]
   },
   {
     id: "eventify",
@@ -318,8 +324,12 @@ export const projectsData: Project[] = [
       "CI/CD"
     ],
     ghLink: "https://github.com/SAD4022-XCode",
-    mainImage: eventifyCover,
-    media: [{ type: "image", url: eventifyCover, caption: "Eventify Event Platform" }]
+    mainImage: eventifyHome,
+    media: [
+      { type: "image", url: eventifyHome, caption: "Eventify Landing Page" },
+      { type: "image", url: eventifyLogin, caption: "Sign In & Google OAuth Portal" },
+      { type: "image", url: eventifyRegister, caption: "User Registration Flow" }
+    ]
   },
   {
     id: "computer-security",
