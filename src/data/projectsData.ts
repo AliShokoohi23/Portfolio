@@ -12,12 +12,11 @@ import findCommonFollowersImg from "../Assets/findCommonFollowers.png";
 import polarisCover from "../Assets/Projects/polaris/cover.png";
 
 import dadfarLogo from "../Assets/Projects/dadfar/logo.png";
-import dadfarScreen1 from "../Assets/Projects/dadfar/screen1.jpg";
-import dadfarScreen2 from "../Assets/Projects/dadfar/screen2.jpg";
-import dadfarScreen3 from "../Assets/Projects/dadfar/screen3.jpg";
-import dadfarCalc1 from "../Assets/Projects/dadfar/calc1.jpg";
-import dadfarCalc2 from "../Assets/Projects/dadfar/calc2.jpg";
-import dadfarVideo from "../Assets/Projects/dadfar/demo.mp4";
+import dadfarHome from "../Assets/Projects/dadfar/live_home.png";
+import dadfarCalc from "../Assets/Projects/dadfar/live_calc.png";
+import dadfarDocCalc from "../Assets/Projects/dadfar/live_doc_calc.png";
+import dadfarGenCalc from "../Assets/Projects/dadfar/live_gen_calc.png";
+import dadfarLogin from "../Assets/Projects/dadfar/live_login.png";
 
 import fieldopsLogo from "../Assets/Projects/fieldops/logo.png";
 import fieldopsDesign from "../Assets/Projects/fieldops/design.jpg";
@@ -227,14 +226,14 @@ export const projectsData: Project[] = [
       "RESTful APIs",
       "Python"
     ],
-    mainImage: dadfarLogo,
+    mainImage: dadfarHome,
     media: [
-      { type: "video", url: dadfarVideo, caption: "Dadfar App Demo Walkthrough" },
-      { type: "image", url: dadfarScreen1, caption: "Home Screen & Legal Categories" },
-      { type: "image", url: dadfarScreen2, caption: "Full-Text Law Search" },
-      { type: "image", url: dadfarScreen3, caption: "Statute & Article Viewer" },
-      { type: "image", url: dadfarCalc1, caption: "Legal Calculator Module" },
-      { type: "image", url: dadfarCalc2, caption: "Detailed Calculation Breakdown" }
+      { type: "image", url: dadfarHome, caption: "Dadfar Home — Laws, Judicial, Calculators & Tools" },
+      { type: "image", url: dadfarCalc, caption: "Judicial Fee & Attorney Wage Calculator" },
+      { type: "image", url: dadfarDocCalc, caption: "Notary & Document Transfer Calculator" },
+      { type: "image", url: dadfarGenCalc, caption: "General Financial & Real Estate Calculator" },
+      { type: "image", url: dadfarLogin, caption: "Welcome & OTP Authentication Screen" },
+      { type: "image", url: dadfarLogo, caption: "Dadfar Brand Identity" }
     ]
   },
   {
