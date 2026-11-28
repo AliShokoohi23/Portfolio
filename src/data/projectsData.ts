@@ -25,6 +25,7 @@ import tedakEnactments from "../Assets/Projects/tedak/enactments.jpeg";
 import tedakRegNatural from "../Assets/Projects/tedak/register_natural.jpg";
 import tedakRegLegal from "../Assets/Projects/tedak/register_legal.jpg";
 import tedakWorkflow from "../Assets/Projects/tedak/workflow.png";
+import tedakVideo from "../Assets/Projects/tedak/demo.mp4";
 
 import dadfarLogo from "../Assets/Projects/dadfar/logo.png";
 import dadfarHome from "../Assets/Projects/dadfar/live_home.png";
@@ -53,11 +54,14 @@ import convertappScreen2 from "../Assets/Projects/convertapp/screen2.jpg";
 
 import concertifyHome from "../Assets/Projects/concertify/home.png";
 import concertifyLogin from "../Assets/Projects/concertify/login.png";
+import concertifyList from "../Assets/Projects/concertify/concerts_list.png";
+import concertifyDetails from "../Assets/Projects/concertify/concert_details.png";
 import concertifyVideo from "../Assets/Projects/concertify/demo.mp4";
 
 import eventifyHome from "../Assets/Projects/eventify/home.jpg";
 import eventifyLogin from "../Assets/Projects/eventify/login.png";
 import eventifyRegister from "../Assets/Projects/eventify/register.png";
+import eventifyCatalog from "../Assets/Projects/eventify/events_catalog.png";
 import eventifyVideo from "../Assets/Projects/eventify/demo.mp4";
 
 import iustlcCover from "../Assets/Projects/iustlc/cover.jpg";
@@ -226,6 +230,7 @@ export const projectsData: Project[] = [
     ],
     mainImage: tedakRequests,
     media: [
+      { type: "video", url: tedakVideo, caption: "Tedak Live Frontend Walkthrough" },
       { type: "image", url: tedakRequests, caption: "Service Requests Portal" },
       { type: "image", url: tedakMeetings, caption: "Expert & Committee Meetings Management" },
       { type: "image", url: tedakEnactments, caption: "Committee Enactments & Resolutions" },
@@ -332,8 +337,10 @@ export const projectsData: Project[] = [
     ghLink: "https://github.com/4Achar-SE4031",
     mainImage: concertifyHome,
     media: [
-      { type: "video", url: concertifyVideo, caption: "Concertify Live Frontend Walkthrough" },
+      { type: "video", url: concertifyVideo, caption: "Concertify 30fps Walkthrough — Concerts, Filter & Details" },
       { type: "image", url: concertifyHome, caption: "Concertify Landing & Discovery Page" },
+      { type: "image", url: concertifyList, caption: "Concerts Catalog & Multi-Filter Bar" },
+      { type: "image", url: concertifyDetails, caption: "Concert Details & Rating View" },
       { type: "image", url: concertifyLogin, caption: "User Authentication Portal" }
     ]
   },
@@ -362,8 +369,9 @@ export const projectsData: Project[] = [
     ghLink: "https://github.com/SAD4022-XCode",
     mainImage: eventifyHome,
     media: [
-      { type: "video", url: eventifyVideo, caption: "Eventify Live Flow Walkthrough" },
+      { type: "video", url: eventifyVideo, caption: "Eventify 30fps Live Flow Walkthrough" },
       { type: "image", url: eventifyHome, caption: "Eventify Landing Page" },
+      { type: "image", url: eventifyCatalog, caption: "Events Catalog & Filtering" },
       { type: "image", url: eventifyLogin, caption: "Sign In & Google OAuth Portal" },
       { type: "image", url: eventifyRegister, caption: "User Registration Flow" }
     ]
