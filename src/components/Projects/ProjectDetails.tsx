@@ -110,7 +110,7 @@ function ProjectDetails() {
             <div className="video-showcase-grid">
               {videos.map((vid, idx) => (
                 <div key={idx} className="video-card">
-                  <video controls playsInline preload="metadata" src={vid.url} />
+                  <video controls playsInline preload="none" src={vid.url} />
                   {vid.caption && <p className="media-caption">{vid.caption}</p>}
                 </div>
               ))}
@@ -130,7 +130,7 @@ function ProjectDetails() {
                   whileHover={{ y: -4 }}
                   onClick={() => setLightboxIndex(index)}
                 >
-                  <img src={item.url} alt={item.caption || project.title} />
+                  <img src={item.url} alt={item.caption || project.title} loading="lazy" decoding="async" />
                   {item.caption && <p className="media-caption">{item.caption}</p>}
                 </motion.div>
               ))}

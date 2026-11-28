@@ -7,5 +7,16 @@ export default defineConfig({
     port: 3000
   },
   assetsInclude: ["**/*.JPG"],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion', 'react-scroll-parallax'],
+          pdf: ['react-pdf']
+        }
+      }
+    }
+  },
   plugins: [react()],
 })

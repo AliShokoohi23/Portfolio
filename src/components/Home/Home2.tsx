@@ -148,7 +148,7 @@ function Home2() {
                   viewport={{ once: true }}
                 >
                   <div className="featured-home-img">
-                    <img src={proj.mainImage} alt={proj.title} />
+                    <img src={proj.mainImage} alt={proj.title} loading="lazy" decoding="async" />
                     {hasVideo && <span className="video-badge">▶ Video Demo</span>}
                     <span className="category-badge">{proj.category}</span>
                   </div>

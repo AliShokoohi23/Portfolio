@@ -2,14 +2,31 @@ import reactivitiesImg from "../Assets/Reactivities.png";
 import dslImg from "../Assets/dsl.png";
 import expensesLiveImg from "../Assets/expenses-live.png";
 import gpt3LiveImg from "../Assets/GPT-3-live.png";
-import vgaESP32Img from "../Assets/VGAESP32.png";
+import vgaESP32Img from "../Assets/VGAESP32.jpg";
 import vgaESP32HardwareImg from "../Assets/VGAESP32.JPG";
+import vgaESP32PosterImg from "../Assets/VGAESP32-poster.jpg";
 import dataScienceFinalProjectImg from "../Assets/dataScience.png";
 import computerSecurityImg from "../Assets/computerSecurity.png";
 import tradingAlgorithmImg from "../Assets/tradingAlgorithm.png";
 import findCommonFollowersImg from "../Assets/findCommonFollowers.png";
 
 import polarisCover from "../Assets/Projects/polaris/cover.png";
+import polarisDashboard from "../Assets/Projects/polaris/manual_p8_0.jpeg";
+import polarisMap from "../Assets/Projects/polaris/manual_p9_0.jpeg";
+import polarisTable from "../Assets/Projects/polaris/manual_p9_1.jpeg";
+import polarisCharts from "../Assets/Projects/polaris/manual_p10_0.jpeg";
+import polarisAnalysis from "../Assets/Projects/polaris/manual_p10_1.jpeg";
+import polarisMobile from "../Assets/Projects/polaris/manual_p14_0.jpeg";
+import polarisVideo from "../Assets/Projects/polaris/demo.mp4";
+
+import tedakLogin from "../Assets/Projects/tedak/login.png";
+import tedakRequests from "../Assets/Projects/tedak/requests.jpeg";
+import tedakMeetings from "../Assets/Projects/tedak/meetings.jpeg";
+import tedakEnactments from "../Assets/Projects/tedak/enactments.jpeg";
+import tedakRegNatural from "../Assets/Projects/tedak/register_natural.jpg";
+import tedakRegLegal from "../Assets/Projects/tedak/register_legal.jpg";
+import tedakWorkflow from "../Assets/Projects/tedak/workflow.png";
+import tedakVideo from "../Assets/Projects/tedak/demo.mp4";
 
 import dadfarLogo from "../Assets/Projects/dadfar/logo.png";
 import dadfarHome from "../Assets/Projects/dadfar/live_home.png";
@@ -17,6 +34,7 @@ import dadfarCalc from "../Assets/Projects/dadfar/live_calc.png";
 import dadfarDocCalc from "../Assets/Projects/dadfar/live_doc_calc.png";
 import dadfarGenCalc from "../Assets/Projects/dadfar/live_gen_calc.png";
 import dadfarLogin from "../Assets/Projects/dadfar/live_login.png";
+import dadfarVideo from "../Assets/Projects/dadfar/demo.mp4";
 
 import fieldopsLogo from "../Assets/Projects/fieldops/logo.png";
 import fieldopsDesign from "../Assets/Projects/fieldops/design.jpg";
@@ -25,9 +43,9 @@ import fieldopsMobile1 from "../Assets/Projects/fieldops/mobile_1.png";
 import fieldopsMobile2 from "../Assets/Projects/fieldops/mobile_2.png";
 import fieldopsMobile3 from "../Assets/Projects/fieldops/mobile_3.png";
 import fieldopsMobile4 from "../Assets/Projects/fieldops/mobile_4.png";
-import fieldopsMobile5 from "../Assets/Projects/fieldops/mobile_5.png";
+import fieldopsMobile5 from "../Assets/Projects/fieldops/mobile_5.jpg";
 import fieldopsTablet1 from "../Assets/Projects/fieldops/tablet_1.png";
-import fieldopsTablet2 from "../Assets/Projects/fieldops/tablet_2.png";
+import fieldopsTablet2 from "../Assets/Projects/fieldops/tablet_2.jpg";
 import fieldopsDemo1 from "../Assets/Projects/fieldops/demo_1.mp4";
 import fieldopsDemo2 from "../Assets/Projects/fieldops/demo_2.mp4";
 
@@ -37,9 +55,13 @@ import convertappScreen2 from "../Assets/Projects/convertapp/screen2.jpg";
 
 import concertifyHome from "../Assets/Projects/concertify/home.png";
 import concertifyLogin from "../Assets/Projects/concertify/login.png";
-import eventifyHome from "../Assets/Projects/eventify/home.png";
+import concertifyVideo from "../Assets/Projects/concertify/demo.mp4";
+
+import eventifyHome from "../Assets/Projects/eventify/home.jpg";
 import eventifyLogin from "../Assets/Projects/eventify/login.png";
 import eventifyRegister from "../Assets/Projects/eventify/register.png";
+import eventifyVideo from "../Assets/Projects/eventify/demo.mp4";
+
 import iustlcCover from "../Assets/Projects/iustlc/cover.jpg";
 
 export type ProjectCategory =
@@ -110,9 +132,16 @@ export const projectsData: Project[] = [
       "Axios"
     ],
     demoLink: "https://polaris-umber-seven.vercel.app/",
-    mainImage: polarisCover,
+    mainImage: polarisDashboard,
     media: [
-      { type: "image", url: polarisCover, caption: "Polaris Web Portal — Live Deployment" }
+      { type: "video", url: polarisVideo, caption: "Polaris System Walkthrough — Web & Android Client" },
+      { type: "image", url: polarisDashboard, caption: "Web Analytics Dashboard & Quick Actions" },
+      { type: "image", url: polarisMap, caption: "Geospatial RSRP Signal Strength Map (React Leaflet)" },
+      { type: "image", url: polarisMobile, caption: "Native Android Client — Live Passive & Active QoE Log" },
+      { type: "image", url: polarisAnalysis, caption: "Network KPI Summary & Technology Distribution" },
+      { type: "image", url: polarisCharts, caption: "Time-Series RSRP/RSRQ Signal Charts" },
+      { type: "image", url: polarisTable, caption: "Sortable Passive Measurements Table & CSV/KML Export" },
+      { type: "image", url: polarisCover, caption: "Polaris Live Authentication Portal" }
     ]
   },
   {
@@ -198,8 +227,17 @@ export const projectsData: Project[] = [
       "JWT",
       "RBAC"
     ],
-    mainImage: reactivitiesImg,
-    media: []
+    mainImage: tedakRequests,
+    media: [
+      { type: "video", url: tedakVideo, caption: "Tedak Governance Workflow Walkthrough" },
+      { type: "image", url: tedakRequests, caption: "Service Requests Portal" },
+      { type: "image", url: tedakMeetings, caption: "Expert & Committee Meetings Management" },
+      { type: "image", url: tedakEnactments, caption: "Committee Enactments & Resolutions" },
+      { type: "image", url: tedakLogin, caption: "Authentication & SSO Portal" },
+      { type: "image", url: tedakRegNatural, caption: "Natural Person Registration (Dark Mode)" },
+      { type: "image", url: tedakRegLegal, caption: "Legal Entity & Representatives Registration" },
+      { type: "image", url: tedakWorkflow, caption: "Inter-Organizational Governance Workflow" }
+    ]
   },
   {
     id: "dadfar",
@@ -211,13 +249,13 @@ export const projectsData: Project[] = [
       "Cross-platform legal reference and document search application providing structured access to statutes, legal codes, legal calculators, and fast full-text lookup across mobile and web.",
     extendedDescription: [
       "Dadfar is a comprehensive legal ecosystem built for law professionals, students, and citizens, delivering instant access to structured statutes and legal codes across mobile and web.",
-      "It features fast full-text search across thousands of indexed legal articles, specialized legal calculators (such as inheritance, court fees, and financial calculations), and exam preparation modules.",
+      "It features fast full-text search across thousands of indexed legal articles, specialized legal calculators (judicial fees, notary/document fees, rent-to-deposit conversions), and exam preparation modules.",
       "Designed with a Django REST API backend and hybrid local SQLite / server database architecture for responsive querying and offline-friendly legal content access, paired with Flutter mobile and React.js web clients."
     ],
     highlights: [
       "Cross-platform Flutter mobile app & React.js web interface",
       "Fast full-text statute lookup with offline-friendly SQLite caching",
-      "Built-in legal calculators & structured law exam preparation tools",
+      "Built-in judicial, notary & general legal calculators",
       "Django REST API backend with automated legal document indexing"
     ],
     tags: [
@@ -231,6 +269,7 @@ export const projectsData: Project[] = [
     ],
     mainImage: dadfarHome,
     media: [
+      { type: "video", url: dadfarVideo, caption: "Dadfar Live App Flow Walkthrough" },
       { type: "image", url: dadfarHome, caption: "Dadfar Home — Laws, Judicial, Calculators & Tools" },
       { type: "image", url: dadfarCalc, caption: "Judicial Fee & Attorney Wage Calculator" },
       { type: "image", url: dadfarDocCalc, caption: "Notary & Document Transfer Calculator" },
@@ -297,6 +336,7 @@ export const projectsData: Project[] = [
     ghLink: "https://github.com/4Achar-SE4031",
     mainImage: concertifyHome,
     media: [
+      { type: "video", url: concertifyVideo, caption: "Concertify Live Frontend Walkthrough" },
       { type: "image", url: concertifyHome, caption: "Concertify Landing & Discovery Page" },
       { type: "image", url: concertifyLogin, caption: "User Authentication Portal" }
     ]
@@ -326,6 +366,7 @@ export const projectsData: Project[] = [
     ghLink: "https://github.com/SAD4022-XCode",
     mainImage: eventifyHome,
     media: [
+      { type: "video", url: eventifyVideo, caption: "Eventify Live Flow Walkthrough" },
       { type: "image", url: eventifyHome, caption: "Eventify Landing Page" },
       { type: "image", url: eventifyLogin, caption: "Sign In & Google OAuth Portal" },
       { type: "image", url: eventifyRegister, caption: "User Registration Flow" }
@@ -372,7 +413,8 @@ export const projectsData: Project[] = [
     mainImage: vgaESP32Img,
     media: [
       { type: "image", url: vgaESP32Img, caption: "VGA Interface Render" },
-      { type: "image", url: vgaESP32HardwareImg, caption: "ESP32 Hardware & VGA Setup" }
+      { type: "image", url: vgaESP32HardwareImg, caption: "ESP32 Hardware & VGA Setup" },
+      { type: "image", url: vgaESP32PosterImg, caption: "Project Poster & Architecture" }
     ]
   },
   {

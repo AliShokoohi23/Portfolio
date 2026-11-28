@@ -63,7 +63,7 @@ body {
   background-image: url('./Assets/abstract-bg.jpg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-blend-mode: overlay;
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;

@@ -43,7 +43,7 @@ function ProjectCards(props: ProjectCardProps) {
           onClick={() => navigate(`/project/${props.id}`)}
           style={{ cursor: "pointer" }}
         >
-          <img className="project-card-img" src={props.imgPath} alt={props.title} />
+          <img className="project-card-img" src={props.imgPath} alt={props.title} loading="lazy" decoding="async" />
           <div className="project-card-badges">
             {props.category && <span className="category-badge">{props.category}</span>}
             {props.hasVideo && (

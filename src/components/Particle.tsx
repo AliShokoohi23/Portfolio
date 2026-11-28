@@ -1,13 +1,19 @@
+import { useMemo } from "react";
 import Particles from "react-tsparticles";
 
 function Particle() {
+  const isMobile = useMemo(
+    () => typeof window !== "undefined" && window.innerWidth < 768,
+    []
+  );
+
   return (
     <Particles
       id="tsparticles"
       params={{
         particles: {
           number: {
-            value: 160,
+            value: isMobile ? 35 : 85,
             density: {
               enable: true,
               value_area: 1500,
@@ -35,7 +41,7 @@ function Particle() {
         interactivity: {
           events: {
             onclick: {
-              enable: true,
+              enable: !isMobile,
               mode: "push",
             },
           },
@@ -45,7 +51,7 @@ function Particle() {
             },
           },
         },
-        retina_detect: true,
+        retina_detect: false,
       }}
     />
   );
