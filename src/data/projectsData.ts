@@ -2,7 +2,7 @@ import reactivitiesImg from "../Assets/Reactivities.png";
 import dslImg from "../Assets/dsl.png";
 import expensesLiveImg from "../Assets/expenses-live.png";
 import gpt3LiveImg from "../Assets/GPT-3-live.png";
-import vgaESP32Img from "../Assets/VGAESP32.jpg";
+import vgaESP32Img from "../Assets/VGAESP32-render.jpg";
 import vgaESP32HardwareImg from "../Assets/VGAESP32.JPG";
 import vgaESP32PosterImg from "../Assets/VGAESP32-poster.jpg";
 import dataScienceFinalProjectImg from "../Assets/dataScience.png";
@@ -17,7 +17,6 @@ import polarisTable from "../Assets/Projects/polaris/manual_p9_1.jpeg";
 import polarisCharts from "../Assets/Projects/polaris/manual_p10_0.jpeg";
 import polarisAnalysis from "../Assets/Projects/polaris/manual_p10_1.jpeg";
 import polarisMobile from "../Assets/Projects/polaris/manual_p14_0.jpeg";
-import polarisVideo from "../Assets/Projects/polaris/demo.mp4";
 
 import tedakLogin from "../Assets/Projects/tedak/login.png";
 import tedakRequests from "../Assets/Projects/tedak/requests.jpeg";
@@ -26,7 +25,6 @@ import tedakEnactments from "../Assets/Projects/tedak/enactments.jpeg";
 import tedakRegNatural from "../Assets/Projects/tedak/register_natural.jpg";
 import tedakRegLegal from "../Assets/Projects/tedak/register_legal.jpg";
 import tedakWorkflow from "../Assets/Projects/tedak/workflow.png";
-import tedakVideo from "../Assets/Projects/tedak/demo.mp4";
 
 import dadfarLogo from "../Assets/Projects/dadfar/logo.png";
 import dadfarHome from "../Assets/Projects/dadfar/live_home.png";
@@ -134,7 +132,6 @@ export const projectsData: Project[] = [
     demoLink: "https://polaris-umber-seven.vercel.app/",
     mainImage: polarisDashboard,
     media: [
-      { type: "video", url: polarisVideo, caption: "Polaris System Walkthrough — Web & Android Client" },
       { type: "image", url: polarisDashboard, caption: "Web Analytics Dashboard & Quick Actions" },
       { type: "image", url: polarisMap, caption: "Geospatial RSRP Signal Strength Map (React Leaflet)" },
       { type: "image", url: polarisMobile, caption: "Native Android Client — Live Passive & Active QoE Log" },
@@ -229,7 +226,6 @@ export const projectsData: Project[] = [
     ],
     mainImage: tedakRequests,
     media: [
-      { type: "video", url: tedakVideo, caption: "Tedak Governance Workflow Walkthrough" },
       { type: "image", url: tedakRequests, caption: "Service Requests Portal" },
       { type: "image", url: tedakMeetings, caption: "Expert & Committee Meetings Management" },
       { type: "image", url: tedakEnactments, caption: "Committee Enactments & Resolutions" },
