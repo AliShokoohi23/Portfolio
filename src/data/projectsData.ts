@@ -17,6 +17,9 @@ import polarisTable from "../Assets/Projects/polaris/manual_p9_1.jpeg";
 import polarisCharts from "../Assets/Projects/polaris/manual_p10_0.jpeg";
 import polarisAnalysis from "../Assets/Projects/polaris/manual_p10_1.jpeg";
 import polarisMobile from "../Assets/Projects/polaris/manual_p14_0.jpeg";
+import polarisMobileLive from "../Assets/Projects/polaris/mobile_live1.png";
+import polarisWebVideo from "../Assets/Projects/polaris/demo_web.mp4";
+import polarisMobileVideo from "../Assets/Projects/polaris/demo_mobile.mp4";
 
 import tedakLogin from "../Assets/Projects/tedak/login.png";
 import tedakRequests from "../Assets/Projects/tedak/requests.jpeg";
@@ -25,6 +28,8 @@ import tedakEnactments from "../Assets/Projects/tedak/enactments.jpeg";
 import tedakRegNatural from "../Assets/Projects/tedak/register_natural.jpg";
 import tedakRegLegal from "../Assets/Projects/tedak/register_legal.jpg";
 import tedakWorkflow from "../Assets/Projects/tedak/workflow.png";
+import tedakRequestsLive from "../Assets/Projects/tedak/requests_live.png";
+import tedakProfileLive from "../Assets/Projects/tedak/profile_live.png";
 import tedakVideo from "../Assets/Projects/tedak/demo.mp4";
 
 import dadfarLogo from "../Assets/Projects/dadfar/logo.png";
@@ -62,6 +67,7 @@ import eventifyHome from "../Assets/Projects/eventify/home.jpg";
 import eventifyLogin from "../Assets/Projects/eventify/login.png";
 import eventifyRegister from "../Assets/Projects/eventify/register.png";
 import eventifyCatalog from "../Assets/Projects/eventify/events_catalog.png";
+import eventifyCreate from "../Assets/Projects/eventify/create_event.png";
 import eventifyVideo from "../Assets/Projects/eventify/demo.mp4";
 
 import iustlcCover from "../Assets/Projects/iustlc/cover.jpg";
@@ -136,8 +142,11 @@ export const projectsData: Project[] = [
     demoLink: "https://polaris-umber-seven.vercel.app/",
     mainImage: polarisDashboard,
     media: [
+      { type: "video", url: polarisWebVideo, caption: "Polaris Web Analytics — Full Dark-Mode Walkthrough" },
+      { type: "video", url: polarisMobileVideo, caption: "Polaris Mobile Client (Android APK) Walkthrough" },
       { type: "image", url: polarisDashboard, caption: "Web Analytics Dashboard & Quick Actions" },
       { type: "image", url: polarisMap, caption: "Geospatial RSRP Signal Strength Map (React Leaflet)" },
+      { type: "image", url: polarisMobileLive, caption: "Android Client App (Emulator Capture)" },
       { type: "image", url: polarisMobile, caption: "Native Android Client — Live Passive & Active QoE Log" },
       { type: "image", url: polarisAnalysis, caption: "Network KPI Summary & Technology Distribution" },
       { type: "image", url: polarisCharts, caption: "Time-Series RSRP/RSRQ Signal Charts" },
@@ -231,6 +240,8 @@ export const projectsData: Project[] = [
     mainImage: tedakRequests,
     media: [
       { type: "video", url: tedakVideo, caption: "Tedak Live Frontend Walkthrough" },
+      { type: "image", url: tedakRequestsLive, caption: "Live Service Requests Portal (Capture)" },
+      { type: "image", url: tedakProfileLive, caption: "User Profile & Role Dashboard (Capture)" },
       { type: "image", url: tedakRequests, caption: "Service Requests Portal" },
       { type: "image", url: tedakMeetings, caption: "Expert & Committee Meetings Management" },
       { type: "image", url: tedakEnactments, caption: "Committee Enactments & Resolutions" },
@@ -372,6 +383,7 @@ export const projectsData: Project[] = [
       { type: "video", url: eventifyVideo, caption: "Eventify 30fps Live Flow Walkthrough" },
       { type: "image", url: eventifyHome, caption: "Eventify Landing Page" },
       { type: "image", url: eventifyCatalog, caption: "Events Catalog & Filtering" },
+      { type: "image", url: eventifyCreate, caption: "Create Event Management Console" },
       { type: "image", url: eventifyLogin, caption: "Sign In & Google OAuth Portal" },
       { type: "image", url: eventifyRegister, caption: "User Registration Flow" }
     ]
