@@ -18,6 +18,7 @@ import polarisCharts from "../Assets/Projects/polaris/manual_p10_0.jpeg";
 import polarisAnalysis from "../Assets/Projects/polaris/manual_p10_1.jpeg";
 import polarisMobile from "../Assets/Projects/polaris/manual_p14_0.jpeg";
 import polarisMobileLive from "../Assets/Projects/polaris/mobile_live1.png";
+import polarisMobileMain from "../Assets/Projects/polaris/mobile_main.png";
 import polarisWebVideo from "../Assets/Projects/polaris/demo_web.mp4";
 import polarisMobileVideo from "../Assets/Projects/polaris/demo_mobile.mp4";
 
@@ -146,7 +147,8 @@ export const projectsData: Project[] = [
       { type: "video", url: polarisMobileVideo, caption: "Polaris Mobile Client (Android APK) Walkthrough" },
       { type: "image", url: polarisDashboard, caption: "Web Analytics Dashboard & Quick Actions" },
       { type: "image", url: polarisMap, caption: "Geospatial RSRP Signal Strength Map (React Leaflet)" },
-      { type: "image", url: polarisMobileLive, caption: "Android Client App (Emulator Capture)" },
+      { type: "image", url: polarisMobileMain, caption: "Android Client — Live Passive Log & Active QoE Test" },
+      { type: "image", url: polarisMobileLive, caption: "Android Client — Authentication Screen (Emulator)" },
       { type: "image", url: polarisMobile, caption: "Native Android Client — Live Passive & Active QoE Log" },
       { type: "image", url: polarisAnalysis, caption: "Network KPI Summary & Technology Distribution" },
       { type: "image", url: polarisCharts, caption: "Time-Series RSRP/RSRQ Signal Charts" },
