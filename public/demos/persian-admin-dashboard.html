@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دموی زنده قالب پنل ادمین مدرن فارسی SaaS</title>
+  <style>
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --accent: #4f46e5; }
+    body.dark { --bg: #020617; --card: #0f172a; --text: #f1f5f9; --muted: #94a3b8; --border: #1e293b; }
+    * { box-sizing: border-box; font-family: "Vazirmatn-FD", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); direction: rtl; transition: background 0.2s, color 0.2s; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .container { max-width: 1160px; margin: 20px auto 40px; padding: 0 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 700; margin: 8px 0 4px; }
+    .kpi-up { font-size: 12px; color: #10b981; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 180px; padding-top: 16px; border-bottom: 1px solid var(--border); }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; font-size: 11px; color: var(--muted); }
+    .bar { width: 100%; max-width: 38px; background: var(--accent); border-radius: 8px 8px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong style="font-size:15px;">دموی زنده قالب پنل ادمین مدرن فارسی (Next.js SaaS)</strong>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn btn-outline" onclick="document.body.classList.toggle('dark')">تغییر تم روشن / تاریک</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="kpi-grid">
+      <div class="card"><div class="kpi-label">درآمد این ماه</div><div class="kpi-val">۳۴۸,۵۰۰,۰۰۰ تومان</div><div class="kpi-up">+۱۸.۴٪ نسبت به ماه قبل</div></div>
+      <div class="card"><div class="kpi-label">سفارش‌های ثبت‌شده</div><div class="kpi-val">۱,۲۴۸ سفارش</div><div class="kpi-up">+۱۲.۱٪ نسبت به ماه قبل</div></div>
+      <div class="card"><div class="kpi-label">کاربران فعال</div><div class="kpi-val">۸۶۴ کاربر</div><div class="kpi-up">+۹.۳٪ نسبت به ماه قبل</div></div>
+      <div class="card"><div class="kpi-label">نرخ تبدیل</div><div class="kpi-val">۴.۸٪</div><div class="kpi-up">+۰.۷٪ نسبت به ماه قبل</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <strong style="font-size:14px;">روند فروش ماهانه (میلیون تومان)</strong>
+        <div class="bars">
+          <div class="bar-col"><div class="bar" style="height:42%"></div><span>فروردین</span></div>
+          <div class="bar-col"><div class="bar" style="height:55%"></div><span>اردیبهشت</span></div>
+          <div class="bar-col"><div class="bar" style="height:50%"></div><span>خرداد</span></div>
+          <div class="bar-col"><div class="bar" style="height:68%"></div><span>تیر</span></div>
+          <div class="bar-col"><div class="bar" style="height:78%"></div><span>مرداد</span></div>
+          <div class="bar-col"><div class="bar" style="height:72%"></div><span>شهریور</span></div>
+          <div class="bar-col"><div class="bar" style="height:86%"></div><span>مهر</span></div>
+          <div class="bar-col"><div class="bar" style="height:92%"></div><span>آبان</span></div>
+          <div class="bar-col"><div class="bar" style="height:100%"></div><span>آذر</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">رویدادها و جلسات نزدیک</strong>
+        <div style="margin-top:12px;font-size:12px;display:flex;flex-direction:column;gap:10px;">
+          <div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><strong>جلسه بررسی فروش و KPI</strong><br /><span style="color:var(--muted)">شنبه ۱۴۰۵/۰۹/۲۸ — ۱۰:۰۰</span></div>
+          <div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><strong>کمپین تخفیف پایان فصل</strong><br /><span style="color:var(--muted)">یکشنبه ۱۴۰۵/۰۹/۲۹ — ۱۴:۳۰</span></div>
+          <div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><strong>به‌روزرسانی گزارش مالی</strong><br /><span style="color:var(--muted)">سه‌شنبه ۱۴۰۵/۱۰/۰۱ — ۰۹:۰۰</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <strong style="font-size:14px;display:block;margin-bottom:12px;">سفارش‌های اخیر</strong>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>کد سفارش</th><th>مشتری</th><th>محصول</th><th>مبلغ (تومان)</th><th>وضعیت</th></tr></thead>
+          <tbody>
+            <tr><td dir="ltr" style="white-space:nowrap;">ORD-1405-108</td><td>فاطمه اکبری</td><td>صندلی گیمینگ ارگونومیک</td><td>۲۲,۴۰۰,۰۰۰</td><td><span class="badge">تکمیل‌شده</span></td></tr>
+            <tr><td dir="ltr" style="white-space:nowrap;">ORD-1405-107</td><td>حسین موسوی</td><td>ماوس ارگونومیک بی‌سیم</td><td>۴,۲۰۰,۰۰۰</td><td><span class="badge">در حال پردازش</span></td></tr>
+            <tr><td dir="ltr" style="white-space:nowrap;">ORD-1405-106</td><td>زهرا احمدی</td><td>اس‌اس‌دی ۲ ترابایت NVMe</td><td>۱۴,۵۰۰,۰۰۰</td><td><span class="badge">تکمیل‌شده</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
