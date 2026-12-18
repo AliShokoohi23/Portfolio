@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دموی زنده افزونه اتصال ووکامرس به پیام‌رسان‌های ایرانی (بله، ایتا، روبیکا، تلگرام)</title>
+  <style>
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { --accent: #4f46e5; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; font-family: "Vazirmatn-FD", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); direction: rtl; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .topbar-badge { background: rgba(79, 70, 229, 0.25); border: 1px solid #818cf8; color: #e0e7ff; padding: 4px 12px; border-radius: 999px; font-size: 12px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1120px; margin: 20px auto 0; padding: 0 16px; }
+    .nav-tab { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); transition: 0.15s; }
+    .nav-tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .container { max-width: 1120px; margin: 16px auto 40px; padding: 0 16px; }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); }
+    .panel.is-active { display: block; }
+    .driver-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .driver-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .driver-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-sent { background: #dcfce7; color: #166534; }
+    .badge-failed { background: #fee2e2; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; text-align: right; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    input { flex: 1; min-width: 180px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .result-card { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>دموی زنده افزونه اتصال ووکامرس به پیام‌رسان‌های ایرانی</h1>
+    <span class="topbar-badge">بله، ایتا، روبیکا و تلگرام | HPOS Ready</span>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="nav-tab is-active" onclick="switchTab('tracker', this)">۱. فرم پیگیری سفارش مشتری</button>
+    <button class="nav-tab" onclick="switchTab('settings', this)">۲. تنظیمات پیام‌رسان‌ها</button>
+    <button class="nav-tab" onclick="switchTab('logs', this)">۳. گزارش ارسال‌ها (Logs)</button>
+  </div>
+
+  <main class="container">
+    <section id="tab-tracker" class="panel is-active">
+      <h2 style="margin:0 0 8px;font-size:18px;">پیگیری لحظه‌ای وضعیت سفارش ([wim_order_tracker])</h2>
+      <p style="margin:0 0 16px;font-size:13px;color:#64748b;">برای تست، شماره سفارش <strong>23</strong> و موبایل <strong>09120000000</strong> را وارد کنید.</p>
+      <div class="form-row">
+        <input type="text" id="ord-id" value="23" placeholder="شماره سفارش" />
+        <input type="tel" id="ord-mob" value="09120000000" dir="ltr" placeholder="شماره موبایل" />
+        <button class="btn" onclick="lookupOrder()">استعلام سفارش</button>
+      </div>
+      <div id="tracker-out" class="result-card">
+        <strong>سفارش #۲۳</strong> — وضعیت فعلی: <span class="badge badge-sent">در حال انجام</span> — مبلغ کل: <strong>۴۸,۰۰۰,۰۰۰ تومان</strong>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="panel">
+      <h2 style="margin:0 0 14px;font-size:18px;">پیکربندی هم‌زمان ۴ پیام‌رسان ایرانی و تلگرام</h2>
+      <div class="driver-grid">
+        <div class="driver-card"><div class="driver-head"><strong>پیام‌رسان بله (Bale)</strong><span class="badge badge-sent">فعال</span></div><small>ارسال خودکار به مدیر و مشتری + وب‌هوک استعلام</small></div>
+        <div class="driver-card"><div class="driver-head"><strong>پیام‌رسان ایتا (Eitaayar)</strong><span class="badge badge-sent">فعال</span></div><small>اتصال مستقیم به API ایتایار با Retry Queue</small></div>
+        <div class="driver-card"><div class="driver-head"><strong>پیام‌رسان روبیکا (Rubika)</strong><span class="badge badge-sent">آماده</span></div><small>پشتیبانی از آدرس اختصاصی سرور روبیکا</small></div>
+        <div class="driver-card"><div class="driver-head"><strong>تلگرام (Telegram)</strong><span class="badge badge-sent">فعال</span></div><small>پشتیبانی از پروکسی / Cloudflare Worker</small></div>
+      </div>
+    </section>
+
+    <section id="tab-logs" class="panel">
+      <h2 style="margin:0 0 14px;font-size:18px;">گزارش پیام‌های ارسالی و صف ارسال مجدد</h2>
+      <table>
+        <thead><tr><th>سفارش</th><th>پیام‌رسان</th><th>گیرنده</th><th>وضعیت</th><th>پیام</th></tr></thead>
+        <tbody>
+          <tr><td>#23</td><td>BALE</td><td>123456789</td><td><span class="badge badge-sent">sent (200)</span></td><td>سفارش #23 با موفقیت ثبت شد.</td></tr>
+          <tr><td>#23</td><td>TELEGRAM</td><td>987654321</td><td><span class="badge badge-sent">sent (200)</span></td><td>اطلاع‌رسانی تغییر وضعیت سفارش #23 ارسال شد.</td></tr>
+          <tr><td>#23</td><td>EITAA</td><td>111222333</td><td><span class="badge badge-failed">queued (retry)</span></td><td>در صف ارسال مجدد خودکار قرار گرفت.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("is-active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      document.getElementById("tab-" + id).classList.add("is-active");
+    }
+    function lookupOrder() {
+      const id = document.getElementById("ord-id").value.trim();
+      const mob = document.getElementById("ord-mob").value.trim();
+      const out = document.getElementById("tracker-out");
+      if (id === "23" && mob === "09120000000") {
+        out.innerHTML = '<strong>سفارش #۲۳</strong> — وضعیت فعلی: <span class="badge badge-sent">در حال انجام</span> — مبلغ کل: <strong>۴۸,۰۰۰,۰۰۰ تومان</strong>';
+      } else {
+        out.innerHTML = 'سفارشی با این شماره و موبایل یافت نشد (برای دمو از ۲۳ و 09120000000 استفاده کنید).';
+      }
+    }
+  </script>
+</body>
+</html>
