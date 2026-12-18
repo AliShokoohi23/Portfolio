@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دموی زنده افزونه فروش اقساطی و چک صیادی ووکامرس (Woo Ghesti Pro)</title>
+  <style>
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { --accent: #4f46e5; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; font-family: "Vazirmatn-FD", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); direction: rtl; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .topbar-badge { background: rgba(79, 70, 229, 0.25); border: 1px solid #818cf8; color: #e0e7ff; padding: 4px 12px; border-radius: 999px; font-size: 12px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1120px; margin: 20px auto 0; padding: 0 16px; }
+    .nav-tab { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); transition: 0.15s; }
+    .nav-tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .container { max-width: 1120px; margin: 16px auto 40px; padding: 0 16px; }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); }
+    .panel.is-active { display: block; }
+    .product-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px; margin-bottom: 18px; }
+    .plan-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .plan-tab { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .plan-tab.is-active { background: #eef2ff; border-color: var(--accent); color: #3730a3; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat-label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+    .stat-val { font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; text-align: right; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-paid { background: #d1fae5; color: #065f46; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .dropzone { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 24px; text-align: center; background: #f8fafc; color: var(--muted); font-size: 13px; }
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 10px 0 16px; }
+    .progress-bar { background: #10b981; height: 100%; width: 33%; }
+    .note-box { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 12px 16px; font-size: 13px; color: #3730a3; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>دموی زنده افزونه فروش اقساطی و چک صیادی ووکامرس (Woo Ghesti Pro)</h1>
+    <span class="topbar-badge">نسخه ۱.۰.۰ | سازگار با HPOS</span>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="nav-tab is-active" onclick="switchTab('calc', this)">۱. محاسبه‌گر صفحه محصول</button>
+    <button class="nav-tab" onclick="switchTab('checkout', this)">۲. تسویه‌حساب اقساطی</button>
+    <button class="nav-tab" onclick="switchTab('account', this)">۳. حساب کاربری (اقساط من)</button>
+    <button class="nav-tab" onclick="switchTab('admin', this)">۴. پنل مدیریت (طرح‌ها و چک‌ها)</button>
+  </div>
+
+  <main class="container">
+    <!-- Tab 1: Calculator -->
+    <section id="tab-calc" class="panel is-active">
+      <div class="product-head">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;">لپ‌تاپ مهندسی ایسوس Vivobook 16</h2>
+          <span style="font-size:13px;color:#64748b;">قیمت نقدی محصول: <strong>۴۸,۰۰۰,۰۰۰ تومان</strong></span>
+        </div>
+        <span class="badge" style="background:#eef2ff;color:#4f46e5;">با چک صیادی</span>
+      </div>
+
+      <div class="plan-tabs" id="plan-tabs">
+        <button class="plan-tab is-active" onclick="selectPlan(0, this)">طرح ۳ ماهه اقتصادی (۳ قسط)</button>
+        <button class="plan-tab" onclick="selectPlan(1, this)">طرح ۶ ماهه استاندارد (۶ قسط)</button>
+        <button class="plan-tab" onclick="selectPlan(2, this)">طرح ۹ ماهه ویژه (۹ قسط)</button>
+        <button class="plan-tab" onclick="selectPlan(3, this)">طرح ۱۲ ماهه چک دوماهانه (۶ قسط)</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-label">پیش‌پرداخت</span><strong class="stat-val" id="st-down">—</strong></div>
+        <div class="stat-card"><span class="stat-label">مبلغ هر قسط</span><strong class="stat-val" id="st-inst" style="color:#4f46e5;">—</strong></div>
+        <div class="stat-card"><span class="stat-label">سود ماهانه</span><strong class="stat-val" id="st-rate">—</strong></div>
+        <div class="stat-card"><span class="stat-label">جمع کل اقساطی</span><strong class="stat-val" id="st-total">—</strong></div>
+      </div>
+
+      <h3 style="font-size:14px;margin:0 0 10px;">جدول زمان‌بندی سررسید اقساط (تاریخ شمسی)</h3>
+      <table>
+        <thead><tr><th>شماره قسط</th><th>تاریخ سررسید</th><th>مبلغ قسط</th></tr></thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Tab 2: Checkout -->
+    <section id="tab-checkout" class="panel">
+      <h2 style="margin:0 0 14px;font-size:18px;">تکمیل سفارش اقساطی (با چک صیادی)</h2>
+      <div class="form-grid">
+        <div><label>کد ملی (اعتبارسنجی ریاضی ایران)</label><input type="text" id="chk-nc" value="0499370899" /></div>
+        <div><label>شماره موبایل</label><input type="text" value="09120000000" dir="ltr" /></div>
+      </div>
+      <div class="dropzone">
+        <strong>آپلود امن تصویر چک صیادی / مدارک (JPG, PNG, PDF)</strong><br />
+        <span>فایل نمونه چک صیادی انتخاب و پیش‌نمایش بندانگشتی تایید شد (ذخیره‌سازی ایمن با محافظت HTTP 403).</span>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn" onclick="alert('کد ملی معتبر است و فرم تسویه‌حساب اقساطی آماده ثبت سفارش می‌باشد.')">بررسی اعتبارسنجی کد ملی و ثبت نمونه</button>
+      </div>
+    </section>
+
+    <!-- Tab 3: My Account -->
+    <section id="tab-account" class="panel">
+      <h2 style="margin:0 0 6px;font-size:18px;">اقساط من — سفارش #۲۳ (طرح ۶ ماهه استاندارد)</h2>
+      <p style="margin:0;font-size:13px;color:#64748b;">پیشرفت بازپرداخت: <strong>۱ از ۶ قسط پرداخت شده</strong></p>
+      <div class="progress-wrap"><div class="progress-bar" style="width:17%;"></div></div>
+      <div class="note-box"><strong>یادداشت مدیر فروشگاه:</strong> چک صیادی بررسی و تایید شد. سررسید قسط اول با موفقیت ثبت گردید.</div>
+      <table>
+        <thead><tr><th>قسط</th><th>تاریخ سررسید</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          <tr><td>قسط ۱</td><td>۱۴۰۵/۱۰/۲۸</td><td>۶,۲۷۲,۰۰۰ تومان</td><td><span class="badge badge-paid">پرداخت شده</span></td></tr>
+          <tr><td>قسط ۲</td><td>۱۴۰۵/۱۱/۲۸</td><td>۶,۲۷۲,۰۰۰ تومان</td><td><span class="badge badge-pending">پرداخت نشده</span></td></tr>
+          <tr><td>قسط ۳</td><td>۱۴۰۵/۱۲/۲۸</td><td>۶,۲۷۲,۰۰۰ تومان</td><td><span class="badge badge-pending">پرداخت نشده</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tab 4: Admin -->
+    <section id="tab-admin" class="panel">
+      <h2 style="margin:0 0 12px;font-size:18px;">پنل مدیریت — درخواست‌های اقساطی و طرح‌ها</h2>
+      <table>
+        <thead><tr><th>شناسه</th><th>مشتری</th><th>کد ملی</th><th>طرح</th><th>مبلغ کل اقساطی</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          <tr><td>#1</td><td>مشتری نمونه</td><td>0499370899</td><td>طرح ۶ ماهه استاندارد</td><td>۵۲,۰۳۲,۰۰۰ تومان</td><td><span class="badge badge-paid">تایید شده</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const PRICE = 48000000;
+    const PLANS = [
+      { downPct: 30, months: 3, rate: 2.5, count: 3 },
+      { downPct: 30, months: 6, rate: 2.5, count: 6 },
+      { downPct: 25, months: 9, rate: 2.5, count: 9 },
+      { downPct: 20, months: 12, rate: 2.5, count: 6 }
+    ];
+    const DATES = ["۱۴۰۵/۱۰/۲۸", "۱۴۰۵/۱۱/۲۸", "۱۴۰۵/۱۲/۲۸", "۱۴۰۶/۰۱/۲۸", "۱۴۰۶/۰۲/۲۸", "۱۴۰۶/۰۳/۲۸", "۱۴۰۶/۰۴/۲۸", "۱۴۰۶/۰۵/۲۸", "۱۴۰۶/۰۶/۲۸"];
+    function fmt(n) { return Math.round(n).toLocaleString("fa-IR") + " تومان"; }
+    function switchTab(id, btn) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("is-active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      document.getElementById("tab-" + id).classList.add("is-active");
+    }
+    function selectPlan(idx, btn) {
+      document.querySelectorAll(".plan-tab").forEach(b => b.classList.remove("is-active"));
+      if (btn) btn.classList.add("is-active");
+      const p = PLANS[idx];
+      const down = PRICE * (p.downPct / 100);
+      const rem = PRICE - down;
+      const interest = rem * (p.rate / 100) * p.months;
+      const totalInst = rem + interest;
+      const perInst = totalInst / p.count;
+      document.getElementById("st-down").textContent = fmt(down);
+      document.getElementById("st-inst").textContent = fmt(perInst);
+      document.getElementById("st-rate").textContent = p.rate + "٪ ماهانه";
+      document.getElementById("st-total").textContent = fmt(down + totalInst);
+      let rows = "";
+      for (let i = 0; i < p.count; i++) {
+        rows += `<tr><td>قسط ${i + 1}</td><td>${DATES[i % DATES.length]}</td><td>${fmt(perInst)}</td></tr>`;
+      }
+      document.getElementById("schedule-body").innerHTML = rows;
+    }
+    selectPlan(0, document.querySelector(".plan-tab"));
+  </script>
+</body>
+</html>
