@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دموی زنده افزونه نوبت‌دهی و رزرو آنلاین شمسی (نوبت‌پرو)</title>
+  <style>
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Vazirmatn-FD"; src: url("./fonts/Vazirmatn-FD-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { --accent: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; font-family: "Vazirmatn-FD", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); direction: rtl; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar h1 { margin: 0; font-size: 16px; }
+    .pill { background: #f0fdfa; color: var(--accent); border: 1px solid #99f6e4; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+    .container { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .srv-btn { text-align: right; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; }
+    .srv-btn.is-active { background: #f0fdfa; border-color: var(--accent); }
+    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .slot { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .slot.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .slot:disabled { background: #e2e8f0; color: #94a3b8; text-decoration: line-through; cursor: not-allowed; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-ok { background: #059669; }
+    .box { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1.5px dashed var(--accent); background: #f0fdfa; font-size: 13px; display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>دموی زنده افزونه نوبت‌دهی و رزرو آنلاین شمسی (نوبت‌پرو)</h1>
+    <span class="pill">درگاه سندباکس تست</span>
+  </header>
+  <main class="container">
+    <div class="card">
+      <h2 style="margin:0 0 12px;font-size:17px;">۱. انتخاب خدمت</h2>
+      <div class="services">
+        <button class="srv-btn is-active" onclick="pickSrv(150000, this)"><strong>مشاوره تخصصی ۳۰ دقیقه‌ای</strong><br /><small>بیعانه: ۱۵۰,۰۰۰ تومان</small></button>
+        <button class="srv-btn" onclick="pickSrv(300000, this)"><strong>ویزیت و ارزیابی کامل ۶۰ دقیقه‌ای</strong><br /><small>بیعانه: ۳۰۰,۰۰۰ تومان</small></button>
+      </div>
+      <h2 style="margin:0 0 12px;font-size:17px;">۲. انتخاب ساعت خالی (شنبه ۱۴۰۵/۰۹/۲۸)</h2>
+      <div class="slots">
+        <button class="slot" disabled>09:00</button>
+        <button class="slot is-active" onclick="pickSlot('09:30', this)">09:30</button>
+        <button class="slot" onclick="pickSlot('10:00', this)">10:00</button>
+        <button class="slot" onclick="pickSlot('10:30', this)">10:30</button>
+        <button class="slot" onclick="pickSlot('11:00', this)">11:00</button>
+        <button class="slot" onclick="pickSlot('11:30', this)">11:30</button>
+      </div>
+      <h2 style="margin:0 0 12px;font-size:17px;">۳. مشخصات مراجع و پرداخت بیعانه</h2>
+      <div class="form-grid">
+        <input id="cust-name" value="مشتری نمونه" placeholder="نام و نام خانوادگی" />
+        <input id="cust-mob" value="09120000000" dir="ltr" placeholder="شماره موبایل" />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <span>مبلغ بیعانه: <strong id="dep-lbl">۱۵۰,۰۰۰</strong> تومان</span>
+        <button class="btn" onclick="lockSlot()">قفل موقت نوبت و پرداخت بیعانه</button>
+      </div>
+      <div id="sandbox-box" class="box">
+        <strong>نوبت با کد پیگیری NBT-DEMO24 به مدت ۱۰ دقیقه قفل موقت شد.</strong>
+        <p style="margin:6px 0 10px;">درگاه پرداخت آزمایشی (Sandbox) — تایید بیعانه</p>
+        <button class="btn btn-ok" onclick="confirmPay()">پرداخت موفق (تایید قطعی نوبت)</button>
+      </div>
+      <div id="ok-box" class="box" style="border-style:solid;border-color:#059669;background:#ecfdf5;color:#065f46;">
+        <strong>پرداخت بیعانه با موفقیت انجام شد و نوبت شما قطعی گردید!</strong>
+      </div>
+    </div>
+  </main>
+  <script>
+    function pickSrv(dep, btn) {
+      document.querySelectorAll('.srv-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('dep-lbl').textContent = dep.toLocaleString('fa-IR');
+    }
+    function pickSlot(t, btn) {
+      document.querySelectorAll('.slot').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+    function lockSlot() {
+      document.getElementById('sandbox-box').style.display = 'block';
+      document.getElementById('ok-box').style.display = 'none';
+    }
+    function confirmPay() {
+      document.getElementById('sandbox-box').style.display = 'none';
+      document.getElementById('ok-box').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
